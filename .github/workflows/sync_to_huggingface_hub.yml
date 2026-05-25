@@ -1,0 +1,25 @@
+name: Sync to Hugging Face hub
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-to-hub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: git push --force https://rohithsiddi:${HF_TOKEN}@huggingface.co/spaces/rohithsiddi/AgentFlow-Multi-Agent-Workflow-Orchestration-Assistant main
